@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "actions": [
+    {
+      "description": "Score a transcript against a published fact sheet.",
+      "effect": "read",
+      "name": "audit_transcript",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "transcript": {
+            "type": "string"
+          },
+          "facts": {
+            "type": "object",
+            "properties": {
+              "price": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "policy": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "required": [
+          "transcript"
+        ]
+      }
+    },
+    {
+      "description": "Turn audit failures into repeatable caller tests.",
+      "effect": "read",
+      "name": "build_test_pack",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "audit": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "audit"
+        ]
+      }
+    },
+    {
+      "description": "Fetch and validate a peer site's agent-manifest.json after user consent.",
+      "effect": "read",
+      "name": "validate_peer_manifest",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "base_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "base_url"
+        ]
+      }
+    }
+  ]
+}

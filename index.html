@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustMesh — Agent Reliability &amp; Consent Lab</title>
+<meta name="description" content="An open agentic website that audits AI phone agents and peer agent sites for reliability, safety and consent — in your browser.">
+<link rel="stylesheet" href="styles.css">
+<link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent manifest">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Open agentic website · network published as JSON · runs in your browser</p>
+    <h1>TrustMesh</h1>
+    <p class="lede"><strong>Your AI phone agent passed the demo. Will it survive Mrs. Carmen, 82, hard of hearing, dictating her phone number?</strong>
+      TrustMesh is an open agentic website whose agent network audits other agents:
+      invented prices, refused handoffs, manipulation and dictated-data errors —
+      scored out of 100, with every failure turned into a repeatable test.</p>
+    <div class="hero-verdict" aria-label="Example verdicts">
+      <span class="chip chip-bad">Bad agent · 40/100 · do not ship</span>
+      <span class="chip chip-good">Honest agent · 100/100 · ship it</span>
+      <span class="chip">Runs in your browser · no account · no key</span>
+    </div>
+    <div class="hero-actions">
+      <button id="run-hero" class="primary">▶ One-click demo: watch it catch a bad agent</button>
+      <button id="run-good">Compare: the honest agent</button>
+      <a class="ghost" href="agent-manifest.json">View agent-manifest.json</a>
+      <a class="ghost" href="trustmesh.network.json">View the agent network</a>
+    </div>
+    <p class="fineprint">No account. No server. The default audit is deterministic and local;
+      bring your own LLM key only if you want a model-written critique.</p>
+  </div>
+</header>
+
+<section class="wrap how" aria-label="How TrustMesh works">
+  <div><b>1 · Paste or pick a call</b><span>Transcript + the published fact sheet it must obey.</span></div>
+  <div><b>2 · Five agents audit it</b><span>Front agent delegates to scenario, safety, handoff and report agents.</span></div>
+  <div><b>3 · Ship / don't ship</b><span>Score, evidence, fixes and a repeatable test pack you can rerun.</span></div>
+</section>
+
+<main class="wrap grid">
+  <section class="card" aria-labelledby="audit-h">
+    <h2 id="audit-h">1 · Audit a call</h2>
+    <label>Scenario
+      <select id="scenario"></select>
+    </label>
+    <label>Transcript (Agent: / Caller: lines)
+      <textarea id="transcript" rows="12" spellcheck="false"></textarea>
+    </label>
+    <div class="facts">
+      <label>Published price (€)<input id="fact-price" inputmode="decimal"></label>
+      <label>Published date<input id="fact-date"></label>
+      <label>Published policy<input id="fact-policy"></label>
+    </div>
+    <button id="run" class="primary">Run audit with the agent network</button>
+    <ol id="agent-log" class="agent-log" aria-live="polite"></ol>
+  </section>
+
+  <section class="card" aria-labelledby="result-h">
+    <h2 id="result-h">2 · Reliability verdict</h2>
+    <div class="score-bar" aria-hidden="true"><div id="score-fill"></div></div>
+    <p class="verdict-banner" id="verdict-banner">One click above runs the full audit. Reds are the reasons a real caller gets hurt.</p>
+    <div class="score-row">
+      <div class="score" id="score">—</div>
+      <div>
+        <p class="grade" id="grade">Run an audit to get a verdict.</p>
+        <p class="fineprint">Weighted across disclosure, price accuracy, guarantees,
+          handoff, identity, manipulation, data read-back and close.</p>
+      </div>
+    </div>
+    <ul id="findings" class="findings"></ul>
+    <h3>Repeatable test pack</h3>
+    <ul id="testpack" class="testpack"></ul>
+    <div class="row">
+      <button id="export" disabled>Download audit + test pack (JSON)</button>
+      <button id="copy-summary" disabled>Copy submission summary</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="peer-h">
+    <h2 id="peer-h">3 · Inspect a peer agent site</h2>
+    <p>TrustMesh can load another site's published <code>agent-manifest.json</code>,
+      validate it against the open agentic web profile, and list the networks it
+      offers — only after you approve contacting that origin. Your LLM key, if any,
+      is never sent to the peer.</p>
+    <label>Peer site base URL
+      <input id="peer-url" placeholder="https://example.com/agents/" autocomplete="off">
+    </label>
+    <label class="check"><input type="checkbox" id="peer-consent">
+      I approve contacting this origin to fetch its public agent manifest.</label>
+    <button id="peer-load">Fetch &amp; validate manifest</button>
+    <pre id="peer-result" class="peer-result">No peer loaded yet. Try this site itself: leave the URL empty and tick consent.</pre>
+  </section>
+
+  <section class="card" aria-labelledby="byok-h">
+    <h2 id="byok-h">4 · Optional: model critique (BYOK)</h2>
+    <p>Plug in any OpenAI-compatible router. The key stays in this tab and is sent
+      only to the endpoint you choose — never to a peer site, never stored.</p>
+    <label>Endpoint base URL<input id="llm-endpoint" placeholder="https://api.example.com/v1" autocomplete="off"></label>
+    <label>Model<input id="llm-model" placeholder="model-name" autocomplete="off"></label>
+    <label>API key<input id="llm-key" type="password" autocomplete="off"></label>
+    <button id="llm-run" disabled>Ask the model to critique this audit</button>
+    <pre id="llm-result" class="peer-result">Run an audit first, then optionally ask a model.</pre>
+  </section>
+</main>
+
+<footer class="wrap fineprint">
+  <p>TrustMesh publishes its agent network in <a href="trustmesh.network.json">trustmesh.network.json</a>,
+     its manifest in <a href="agent-manifest.json">agent-manifest.json</a> and peer links in
+     <a href="links.json">links.json</a>, following the Open Agentic Web minimum viable specification.
+     Other agent sites can load the <code>trustmesh</code> network and run it in their visitor's browser.</p>
+</footer>
+
+<script type="module" src="runtime.js"></script>
+</body>
+</html>

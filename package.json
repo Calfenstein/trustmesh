@@ -1,0 +1,1 @@
+{"description":"Agent Reliability & Consent Lab — an open agentic website that audits AI phone agents in the browser.","license":"MIT","name":"trustmesh","private":true,"scripts":{"start":"node server.mjs","test":"node tests.mjs"},"type":"module","version":"0.1.0"}

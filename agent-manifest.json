@@ -1,0 +1,121 @@
+{
+  "actions": {
+    "agentTools": [
+      {
+        "description": "Score a transcript against a published fact sheet.",
+        "effect": "read",
+        "name": "audit_transcript",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "transcript": {
+              "type": "string"
+            },
+            "facts": {
+              "type": "object",
+              "properties": {
+                "price": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "policy": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "transcript"
+          ]
+        }
+      },
+      {
+        "description": "Turn audit failures into repeatable caller tests.",
+        "effect": "read",
+        "name": "build_test_pack",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "audit": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "audit"
+          ]
+        }
+      },
+      {
+        "description": "Fetch and validate a peer site's agent-manifest.json after user consent.",
+        "effect": "read",
+        "name": "validate_peer_manifest",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "base_url": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "base_url"
+          ]
+        }
+      }
+    ]
+  },
+  "allowed_peers": [],
+  "llm": {
+    "byok": true,
+    "default": "local-deterministic",
+    "note": "The default audit needs no model and no key. Visitors may plug in any OpenAI-compatible router; the key stays in the caller's browser and is never sent to peer sites."
+  },
+  "networks": [
+    {
+      "capabilities": [
+        "transcript_audit",
+        "reliability_score",
+        "test_pack_generation",
+        "peer_manifest_validation"
+      ],
+      "description": "Multi-agent network that scores an agent call transcript for reliability and safety and returns a repeatable test pack.",
+      "front_man": "trustmesh_front",
+      "hocon": "trustmesh.network.json",
+      "name": "trustmesh"
+    }
+  ],
+  "peer_policy": "consent-required",
+  "private_context": {
+    "forward": []
+  },
+  "site": {
+    "description": "Agent Reliability & Consent Lab: audits AI phone agents and peer agent sites, in the visitor's browser.",
+    "name": "TrustMesh",
+    "spec": "Open Agentic Web minimum viable specification, MVP Profile 0.3"
+  },
+  "version": 1,
+  "deployment": {
+    "mode": "static",
+    "hosting": "any HTTPS static host; CORS * on public JSON artifacts"
+  },
+  "sample_queries": [
+    "Audit this call transcript against our published price of 49 euros.",
+    "Turn these audit failures into repeatable caller tests.",
+    "Validate the agent manifest at https://peer.example/agents/ before I trust it."
+  ],
+  "brand": {
+    "name": "TrustMesh",
+    "tagline": "Reliability and consent for the open agentic web"
+  },
+  "theme": {
+    "mode": "dark",
+    "accent": "#6ee7b7"
+  },
+  "llm_router": {
+    "default": "local-deterministic",
+    "byok": true,
+    "note": "Default audit needs no model and no key. Visitors may configure any OpenAI-compatible router; the key stays in the caller's browser and is never sent to peer sites."
+  }
+}

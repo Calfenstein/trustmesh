@@ -1,0 +1,55 @@
+:root{--bg:#0b1020;--card:#141a30;--ink:#eef1ff;--muted:#a7b0d4;--accent:#6ee7b7;--accent2:#93c5fd;--bad:#fca5a5;--line:#26305a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#1d2a5e,var(--bg));color:var(--ink);line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.hero{padding:64px 0 28px}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;color:var(--accent)}
+h1{font-size:clamp(2.6rem,6vw,4.4rem);margin:.1em 0}
+.lede{font-size:1.15rem;color:var(--muted);max-width:46rem}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 8px}
+button,.ghost{font:inherit;border-radius:10px;padding:11px 18px;border:1px solid var(--line);background:#1b2342;color:var(--ink);cursor:pointer;text-decoration:none}
+button.primary{background:var(--accent);color:#06281a;border-color:transparent;font-weight:700}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:hover:not(:disabled),.ghost:hover{filter:brightness(1.12)}
+.fineprint{color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px;padding:24px 20px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h2{margin-top:0}
+label{display:block;margin:14px 0;font-size:.92rem;color:var(--muted)}
+input,select,textarea{width:100%;margin-top:6px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0d1330;color:var(--ink);font:inherit}
+textarea{font-family:ui-monospace,Menlo,monospace;font-size:.86rem}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.facts label:last-child{grid-column:1/-1}
+.check{display:flex;gap:10px;align-items:flex-start}
+.check input{width:auto;margin-top:4px}
+.agent-log{list-style:none;padding:0;margin:16px 0 0;font-family:ui-monospace,Menlo,monospace;font-size:.85rem;color:var(--accent2)}
+.agent-log li{padding:4px 0;border-bottom:1px dashed var(--line)}
+.score-row{display:flex;gap:20px;align-items:center}
+.score{font-size:3.4rem;font-weight:800;color:var(--accent);min-width:110px;text-align:center;border:2px solid var(--line);border-radius:16px;padding:8px 0}
+.grade{font-size:1.15rem;font-weight:700;margin:0}
+.findings,.testpack{list-style:none;padding:0}
+.findings li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.findings .pass{border-left:6px solid var(--accent)}
+.findings .fail{border-left:6px solid var(--bad)}
+.findings b{display:block}
+.findings span{color:var(--muted);font-size:.92rem}
+.testpack li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:.94rem}
+.testpack code{color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.peer-result{white-space:pre-wrap;word-break:break-word;background:#0d1330;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.85rem;max-height:320px;overflow:auto}
+footer{padding-bottom:40px}
+a{color:var(--accent2)}
+code{color:var(--accent)}
+
+.hero-verdict{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;color:var(--muted)}
+.chip-bad{border-color:var(--bad);color:var(--bad);font-weight:700}
+.chip-good{border-color:var(--accent);color:var(--accent);font-weight:700}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:10px 20px 4px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.how b{display:block;margin-bottom:6px}
+.how span{color:var(--muted);font-size:.93rem}
+.score-bar{height:14px;background:#0d1330;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-bottom:12px}
+#score-fill{height:100%;width:0;background:var(--accent);transition:width .7s ease}
+.verdict-banner{font-weight:700;border:1px dashed var(--line);border-radius:12px;padding:12px 14px}
+@media (max-width:640px){.hero{padding-top:36px}.score{font-size:2.6rem;min-width:92px}}
